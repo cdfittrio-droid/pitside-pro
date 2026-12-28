@@ -1,0 +1,15 @@
+import assert from"node:assert/strict";import*as S from"../src/safety.js";import{items,PERMITS}from"../src/safety-data.js";import{TYPES}from"../src/data.js";
+for(const t of TYPES)assert(items(t).length>=9,t);
+const M=[{id:"m1",fleet:"EX01",type:"Excavator"}],all=v=>Object.fromEntries(items("Excavator").map((_,i)=>[i,v]));
+let c={...S.fresh("check"),machineId:"m1",type:"Excavator",by:"Sam",ans:all("OK")};
+assert.match(S.check(c,"",[],M),/fit/);c.fit=true;assert.equal(S.check(c,"",[],M),"");assert.equal(c.result,"ok");
+c={...c,ans:{...all("OK"),3:"Defect"}};assert.match(S.check(c,"",[],M),/Describe/);c.notes="soft pedal";assert.equal(S.check(c,"",[],M),"");assert.equal(c.result,"stop");assert(S.stopped([c],"m1"));
+const later={...c,result:"ok",at:"2999-01-01T00:00"};assert(!S.stopped([c,later],"m1"));
+const sam={kind:"person",name:"Sam",tickets:[{what:"Licence",until:"2020-01-01"}]};assert.match(S.check({...c},"",[sam],M),/expired 1 Jan 2020/);
+const p={...S.fresh("permit"),issuer:"A",holder:"a",ok:{}};assert.match(S.check(p,"",[],[]),/Every control/);PERMITS[p.type].forEach((_,i)=>p.ok[i]=true);assert.match(S.check(p,"",[],[]),/One person/);p.holder="B";assert.equal(S.check(p,"",[],[]),"");p.to="2999-01-01T00:00";assert.match(S.check(p,"",[],[]),/12 hours/);
+assert.equal(S.permitState({status:"Open",from:"2020-01-01T06:00",to:"2020-01-01T14:00"}),"Expired");
+const r={...S.fresh("risk"),rows:[{h:"x",c:"y",l:4,s:5,l2:3,s2:5}]};assert.match(S.check(r,"",[],[]),/very high/);r.rows[0].l2=2;assert.equal(S.check(r,"",[],[]),"");
+const i={...S.fresh("incident"),type:"Injury",status:"Closed",why:"a",fix:"b"};assert.match(S.check(i,"",[],[]),/F\.5/);
+assert.equal(S.alerts([{...i,id:"i",at:"2026-12-10T08:00",status:"Open"}],[])[0][2],"Injury: written report due 17 Dec 2026.");
+for(const k of Object.keys(S.KINDS))assert(S.text(k==="check"?c:k==="permit"?p:k==="risk"?r:S.fresh(k)).length);
+console.log("safety tests pass");

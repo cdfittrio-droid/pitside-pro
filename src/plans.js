@@ -1,0 +1,58 @@
+// Service plans for every machine type: typical industry tasks by interval, written for Pitside.
+// The maker's manual for the exact model and serial number always comes first: intervals and fluids differ.
+// Intervals add up: at 1000 h you also do the 500, 250, 50 and 10 h tasks.
+export const LEVELS=[10,50,250,500,1000,2000,4000,6000];
+const ENG=[
+[10,"Engine","Check engine oil level and top up with the right grade"],[10,"Engine","Check coolant level in the expansion tank, engine cold"],[10,"Fuel","Drain water from the fuel water separator"],[10,"Engine","Check air filter restriction indicator"],[10,"Engine","Walk round for oil, coolant and fuel leaks"],[10,"Engine","Check fan, belts and radiator for damage and blockage"],
+[50,"Cooling","Blow out radiator, charge air cooler and oil cooler fins"],[50,"Electrical","Check battery terminals, hold-downs and electrolyte where fitted"],[50,"Engine","Check belt tension and condition"],
+[250,"Engine","Take an engine oil sample"],[250,"Engine","Check intake pipes and clamps for leaks after the air filter"],[250,"Fuel","Clean the fuel tank breather and strainer"],
+[500,"Engine","Change engine oil and oil filters"],[500,"Fuel","Change primary and secondary fuel filters"],[500,"Engine","Change the air filter outer element, or when the indicator shows"],[500,"Cooling","Check coolant concentration and additive level"],[500,"Engine","Check crankcase breather and hoses"],
+[1000,"Engine","Check and adjust valve clearances if the manual calls for it"],[1000,"Engine","Change the air filter inner safety element"],[1000,"Engine","Check engine mounts, vibration damper and turbocharger play"],[1000,"Electrical","Check alternator and starter connections and charging voltage"],
+[2000,"Cooling","Check thermostat and water pump for leaks"],[2000,"Engine","Check injectors or have injector performance tested if fuel use or smoke has risen"],
+[4000,"Engine","Clean or replace the diesel particulate filter where fitted"],
+[6000,"Cooling","Drain, flush and refill coolant with long-life coolant"]];
+const HYD=[
+[10,"Hydraulics","Check hydraulic oil level with attachments in the service position"],[10,"Hydraulics","Check hoses, fittings and cylinders for leaks and rubbing"],
+[50,"Hydraulics","Check cylinder rods for scoring and seal leaks"],
+[250,"Hydraulics","Take a hydraulic oil sample"],
+[500,"Hydraulics","Change hydraulic return filter and pilot filter"],[500,"Hydraulics","Change hydraulic tank breather"],
+[1000,"Hydraulics","Check main relief and pilot pressures against the manual"],
+[2000,"Hydraulics","Change hydraulic oil and clean the suction strainer, or as oil samples allow"]];
+const CAB=[
+[10,"Safety","Test horn, lights, beacon, reverse alarm and camera"],[10,"Safety","Check seat belt, mirrors, windows and fire extinguisher"],[10,"Safety","Test brakes and parking brake before work"],
+[250,"Cab","Clean the cab air filter and check air conditioning"],[500,"Cab","Replace the cab fresh air and recirculation filters"],[1000,"Safety","Check ROPS and FOPS mountings and seat mounting bolts"]];
+const GREASE=[[10,"Lubrication","Grease all pins and bushings, or check the auto-lube reservoir"],[250,"Lubrication","Check auto-lube system pressure and every line"]];
+const DRIVE=[
+[10,"Drivetrain","Check transmission oil level"],[50,"Drivetrain","Check axle and final drive oil levels"],[50,"Wheels","Check tyre pressures, cuts and wheel nut torque"],
+[250,"Drivetrain","Take transmission and axle oil samples"],[500,"Drivetrain","Change transmission filter"],[500,"Brakes","Check brake wear and brake oil level"],[500,"Steering","Check steering joints, cylinders and centre pivot for play"],
+[1000,"Drivetrain","Change transmission oil and clean the strainer"],[1000,"Drivetrain","Check propshafts and universal joints"],[2000,"Drivetrain","Change differential and final drive oil"],[2000,"Brakes","Change brake cooling oil where fitted"]];
+const TRACK=[
+[10,"Undercarriage","Check track tension and clean packed material from the undercarriage"],[50,"Undercarriage","Check rollers, idlers and sprockets for leaks and wear"],[250,"Undercarriage","Check track shoe bolts"],
+[500,"Undercarriage","Measure track link, bushing and sprocket wear and record it"],[1000,"Drivetrain","Change final drive oil"],[1000,"Swing","Change swing gearbox oil"],[2000,"Swing","Check swing bearing bolts and grease the swing gear"]];
+const P=(...a)=>a.flat();
+export const PLANS={
+"Excavator":P(ENG,HYD,CAB,GREASE,TRACK,[[10,"Attachment","Check bucket teeth, adaptors, side cutters and pins"],[50,"Swing","Grease swing bearing"],[250,"Swing","Check swing gearbox oil level"],[500,"Attachment","Check boom, arm and bucket for cracks at welds"],[1000,"Hydraulics","Check boom and arm cylinder drift against the manual"]]),
+"Wheel loader":P(ENG,HYD,CAB,GREASE,DRIVE,[[10,"Attachment","Check bucket edge, teeth and quick hitch locking"],[500,"Frame","Check articulation joint and frame for cracks"],[1000,"Hydraulics","Check boom kick-out and bucket positioner settings"]]),
+"Backhoe loader (TLB)":P(ENG,HYD,CAB,GREASE,DRIVE,[[10,"Attachment","Check backhoe and loader buckets, teeth and pins"],[50,"Stabilisers","Check stabiliser pads and cylinders"],[500,"Frame","Check slew, kingpost and boom for cracks and play"]]),
+"Dozer":P(ENG,HYD,CAB,GREASE,TRACK,[[10,"Attachment","Check blade cutting edges, end bits and ripper tips"],[250,"Drivetrain","Check transmission and steering clutch oil level"],[500,"Frame","Check C-frame, trunnions and push arms for cracks"],[1000,"Drivetrain","Change power train oil and filters"]]),
+"Grader":P(ENG,HYD,CAB,GREASE,DRIVE,[[10,"Attachment","Check blade cutting edges, end bits and scarifier teeth"],[50,"Circle","Check circle drive and moldboard slides for wear and play"],[500,"Drivetrain","Check tandem case oil level"],[2000,"Drivetrain","Change tandem case oil"]]),
+"Rigid haul truck":P(ENG,HYD,CAB,DRIVE,[[10,"Body","Check body, pivot pins and hoist cylinders"],[10,"Suspension","Check suspension strut heights"],[50,"Lubrication","Grease body pivots, steering and suspension"],[500,"Suspension","Check and charge suspension struts to the manual"],[500,"Brakes","Check retarder and brake cooling"],[1000,"Frame","Check frame and body for cracks"]]),
+"Articulated dump truck":P(ENG,HYD,CAB,DRIVE,[[10,"Body","Check body, pivot pins and hoist cylinders"],[50,"Lubrication","Grease articulation, oscillation joint and body pivots"],[500,"Frame","Check articulation and oscillation joint for play"],[1000,"Drivetrain","Change dropbox oil"]]),
+"Tipper or road truck":P(ENG,CAB,DRIVE,[[10,"Body","Check tipper body, hinges and hoist"],[10,"Air","Drain air tanks and check for air leaks"],[50,"Lubrication","Grease kingpins, spring pins and fifth wheel"],[500,"Air","Replace air dryer cartridge"],[1000,"Steering","Check wheel alignment and kingpin play"]]),
+"Water truck":P(ENG,CAB,DRIVE,[[10,"Water system","Check pump, valves, spray bars and tank for leaks"],[50,"Lubrication","Grease kingpins, spring pins and pump drive"],[500,"Water system","Clean water pump strainer and check pump drive"]]),
+"Roller":P(ENG,HYD,CAB,GREASE,[[10,"Drum","Check scrapers, drum and water spray system"],[250,"Drum","Check drum oil and vibrator oil levels"],[1000,"Drum","Change vibrator bearing oil"],[2000,"Drivetrain","Change drum drive gearbox oil"]]),
+"Generator":P(ENG,[[10,"Generator","Check load, voltage, frequency and alarms on the controller"],[50,"Generator","Test-run on load for 30 minutes if on standby"],[250,"Electrical","Check alternator terminals, cable lugs and earth"],[500,"Electrical","Check alternator bearing noise and insulation resistance"],[1000,"Generator","Load bank test and check the auto start panel"],[2000,"Electrical","Clean alternator windings and check AVR settings"]]),
+"Drill rig":P(ENG,HYD,CAB,GREASE,TRACK,[[10,"Drilling","Check drill string, bits, rods and coupling threads"],[10,"Compressor","Check compressor oil level and drain the separator"],[50,"Drilling","Check feed chains, cables and centralisers"],[250,"Compressor","Change compressor air filter"],[500,"Compressor","Change compressor oil and separator element as the manual says"],[1000,"Drilling","Check rotation head and hammer for wear"]]),
+"Underground loader (LHD)":P(ENG,HYD,CAB,GREASE,DRIVE,[[10,"Safety","Test fire suppression system status and emergency stops"],[10,"Engine","Check exhaust scrubber or purifier"],[50,"Safety","Check fire suppression nozzles and lines"],[500,"Engine","Test exhaust emissions as mine rules require"],[500,"Safety","Service fire suppression system by an approved person"]]),
+"Underground truck":P(ENG,HYD,CAB,DRIVE,[[10,"Safety","Test fire suppression system status and emergency stops"],[10,"Body","Check body, pivots and hoist"],[500,"Engine","Test exhaust emissions as mine rules require"],[500,"Safety","Service fire suppression system by an approved person"]]),
+"Skid steer or track loader":P(ENG,HYD,CAB,GREASE,[[10,"Safety","Test seat bar and control interlocks"],[50,"Drivetrain","Check chain case oil level or track tension"],[500,"Drivetrain","Change chain case or drive motor oil"]]),
+"Telehandler":P(ENG,HYD,CAB,GREASE,DRIVE,[[10,"Boom","Check boom wear pads, chains and load moment indicator"],[50,"Boom","Check boom extension chains and lubricate"],[500,"Boom","Measure boom chain stretch and wear pads"],[1000,"Safety","Load test and inspection by a competent person as required"]]),
+"Mobile crane":P(ENG,HYD,CAB,DRIVE,[[10,"Crane","Check wire ropes, hook, safety latch and limit switches"],[10,"Crane","Test load moment indicator and anti-two-block"],[50,"Crane","Lubricate wire ropes and sheaves"],[250,"Crane","Check slew ring bolts and boom sections"],[1000,"Crane","Thorough examination and load test by an approved inspector"]]),
+"Forklift":P(ENG,HYD,CAB,[[10,"Mast","Check forks, chains, mast rollers and load backrest"],[10,"Safety","Check LPG bottle and connections or battery charge"],[50,"Mast","Lubricate mast chains and check chain tension"],[500,"Mast","Measure fork heel wear and chain stretch"]]),
+"Crusher or screen":P(ENG,HYD,GREASE,[[10,"Crusher","Check crusher setting, liners and feed area"],[10,"Conveyors","Check belts, idlers, scrapers and belt alignment"],[10,"Safety","Test emergency stops and pull wires"],[50,"Screen","Check screen mesh, tensioning and springs"],[250,"Crusher","Check crusher lube oil and filter"],[500,"Crusher","Measure liner wear and plan the change"],[1000,"Drives","Check V-belts, couplings and bearing temperatures"]]),
+"Other machine":P(ENG,HYD,CAB,GREASE)};
+export const planFor=type=>PLANS[type]||PLANS["Other machine"];
+export function due(type,h){return planFor(type).filter(([i])=>h%i===0).sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1]))}
+export function nextLevel(h){for(const l of[...LEVELS].reverse())if(h%l===0)return l;return 10}
+export const DAILY=["Walk round: leaks, damage, loose parts","Engine oil level","Coolant level","Hydraulic oil level","Fuel level and water separator drained","Air filter indicator","Belts and fan","Tyres or tracks and undercarriage","Bucket, blade, teeth and attachment pins","Grease points done","Lights, horn, beacon, reverse alarm","Brakes and parking brake","Steering","Seat belt, mirrors and windows","Fire extinguisher","Gauges and warning lights after start-up","Hour meter reading recorded"];
+export const WEEKLY=["Everything on the daily list","Radiator and coolers blown out","Battery terminals and hold-downs","Belt tension","Axle, final drive and transmission levels","Tyre pressures and wheel nut torque","Track tension and undercarriage wear","Cylinder rods and hoses for rubbing","Cab filter cleaned","Fire suppression status where fitted","Defects from the week booked on job cards"];

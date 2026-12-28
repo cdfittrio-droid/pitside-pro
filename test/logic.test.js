@@ -1,0 +1,16 @@
+import assert from"node:assert/strict";import{decode,match,parseReport,jobTotal,searchPages,chunk}from"../src/logic.js";import{SPN,VCODE,KCODE,CAT,CATE,CUM,HIT,HYU,G}from"../src/data.js";
+assert.equal(decode("MID 128 PID 100 FMI 1").guide,"oil");assert.equal(decode("E02","Komatsu").known,false);assert.equal(decode("U0100").guide,"can");
+const ids=new Set(G.map(g=>g.id));for(const t of[SPN,VCODE,KCODE,CAT,CATE,CUM,HIT,HYU])for(const v of Object.values(t))assert(!v[1]||ids.has(v[1]));
+const r=parseReport("MID 187 Vehicle ECU\nPPID 1156 FMI 0  Active\nSID 251, FMI 4 Inactive\nSID 231 FMI 2 active\n\nSPN 110 FMI: 16\nP0123-00 stored\nPPID 1156 FMI 0","Volvo");
+assert.equal(r.codes.length,5);assert.equal(r.power,true);assert.equal(r.codes[0].code,"MID 187 SID 231 FMI 2");assert.equal(r.codes.find(c=>c.code.includes("1156")).status,"Active");assert.equal(r.codes.find(c=>c.code.includes("251")).status,"Stored");
+assert.equal(parseReport("Serial 12345, engine hours 5240, bucket 2.1").codes.length,0);
+assert.deepEqual(match("oil hot after an hour","hydhot","Excavator").map(g=>g.id),["hydhot"]);
+assert.equal(jobTotal({labourH:"2,5",rate:400,parts:[{q:2,c:150}]}),1300);assert.equal(chunk([{p:1,t:"a".repeat(50)},{p:2,t:"b".repeat(50)}],60).length,2);
+assert.equal(decode("b @ bcns").guide,"hot");assert.equal(decode("CA441").guide,"charge");assert.equal(decode("DXZ9KA","Komatsu").known,false);assert.equal(decode("P20EE").format,"OBD style code");
+assert.deepEqual(parseReport("PC200 5240 h\nB@HANS Hydr oil overheat\nCA441 active\nDHPAMA pump sensor, damage detected","Komatsu").codes.map(c=>c.code),["CA441","B@HANS","DHPAMA"]);
+const D=(c,b)=>{const d=decode(c,b);return[d.name,d.fmi?.n??null]};
+assert.deepEqual(D("168-1","Caterpillar"),["Electrical system voltage",1]);assert.deepEqual(D("MID 036 CID 0110 FMI 03","Caterpillar"),["Engine coolant temperature sensor",3]);assert.equal(decode("CID 9999 FMI 2").known,false);assert.equal(decode("SPN 168 FMI 1","Caterpillar").format,"J1939 SPN/FMI");
+assert.deepEqual(D("11200-3","Hitachi"),["Pump 1 delivery pressure sensor",3]);assert.deepEqual(D("157-3","Hitachi"),["Injector rail pressure",3]);assert.deepEqual(D("HCESPN 101 FMI 4","Hyundai"),["Hydraulic oil temperature sensor",4]);assert.equal(decode("235","Cummins").name,"Coolant level very low");assert.equal(decode("cummins 415").guide,"oil");assert.equal(decode("E100","Caterpillar").guide,"oil");assert.equal(decode("E011-04","Develon (Doosan)").known,false);assert.equal(decode("E011-04","Develon (Doosan)").fmi.n,4);assert.equal(decode("E03","Komatsu").known,false);
+assert.equal(decode("MID 187 PPID 1367 FMI 4").guide,"trans");assert.match(decode("MID 187 PPID 1367 FMI 4").note,/A40G/);assert.equal(decode("DXE4KA","Komatsu").known,true);
+assert.deepEqual(parseReport("MID 036\nCID 0168 FMI 04 active\nCID 110 FMI 3","Caterpillar").codes.map(c=>c.code),["CID 168 FMI 4","CID 110 FMI 3"]);assert.deepEqual(parseReport("11200-3\n11004-2 phone 11999-5","Hitachi").codes.length,2);
+console.log("all tests pass");
