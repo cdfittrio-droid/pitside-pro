@@ -22,6 +22,45 @@ label{display:block;font-weight:600;font-size:15px}label>input,label>select,labe
 .w{max-width:1120px;margin:auto;padding:0 16px}.mute{color:var(--mute)}.sm{font-size:14px}[hidden]{display:none!important}
 .stop{background:var(--redbg);color:var(--red);padding:14px 16px;font-weight:600;border-radius:4px}.tag{font-size:14px;font-weight:600;padding:2px 9px;border-radius:3px;background:var(--soft);white-space:nowrap}.tag.y{background:var(--y);color:#17181a}.tag.r{background:var(--redbg);color:var(--red)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#bnav,#more{display:none}
+section:not([hidden]){animation:tabin .2s ease-out}
+@keyframes tabin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+dialog[open]{animation:dlgin .22s ease-out}
+@keyframes dlgin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.dlist{display:none}
+.ckr select{min-width:118px;width:auto}
+@media(max-width:700px){
+  header .w{align-items:center;padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:6px}
+  header h1{font-size:30px;line-height:1}
+  header p{display:none}
+  header svg{width:96px}
+  #sync{margin-top:4px}
+  nav:not(#bnav){display:none}
+  #bnav{display:flex;position:fixed;top:auto;left:0;right:0;bottom:0;z-index:30;background:#17181a;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 10px rgba(0,0,0,.25)}
+  #bnav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;border-radius:10px;color:#cfcdc7;min-height:56px;padding:4px 2px;font-size:11.5px;font-weight:600;letter-spacing:.01em;min-width:0}
+  #bnav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #bnav svg,#mgrid svg{width:24px;height:24px}
+  #bnav button[aria-current=page]{color:#17181a;background:var(--y)}
+  main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  html{scroll-padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+  #more:not([hidden]){display:block;position:fixed;inset:0;z-index:40}
+  .mback{position:absolute;inset:0;background:rgba(0,0,0,.45);animation:fadein .15s}
+  .msheet{position:absolute;left:0;right:0;bottom:0;background:var(--bg);color:var(--ink);border-radius:16px 16px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px));animation:sheetin .22s ease-out;max-height:80vh;overflow:auto}
+  .msheet h2{margin:0}.msheet .b2{font-size:22px;min-width:46px}
+  #mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  #mgrid button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px;min-height:84px;background:var(--card,#f3f2ee);color:var(--ink);border:1px solid var(--line);border-radius:12px;font-size:13px;font-weight:600}
+  #mgrid button[aria-current=page]{background:var(--y);color:#17181a;border-color:var(--y)}
+  .seg{flex-wrap:wrap;overflow:visible}
+  .board-wrap{display:none}
+  .dlist{display:block}
+  #note{position:sticky;top:6px;z-index:25}
+}
+@keyframes fadein{from{opacity:0}}
+@keyframes sheetin{from{transform:translateY(100%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){section:not([hidden]),dialog[open],.msheet,.mback{animation:none}}
+.dday{margin:14px 0 6px;font-weight:700}.dday.today{color:var(--ink);background:var(--y);display:inline-block;padding:2px 8px;border-radius:4px}
+.dlist .chip{font-size:.9rem;padding:8px 10px}
 </style></head><body>
 <style>
 header{background:var(--y);color:#17181a;overflow:hidden}header .w{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:calc(18px + env(safe-area-inset-top,0px))}
@@ -32,7 +71,7 @@ nav{padding-top:0}main.w{padding-bottom:calc(56px + env(safe-area-inset-bottom,0
 </style>
 <header><div class="w"><div><h1>Pitside</h1><p>Find the fault, fix it safely, keep the record.</p><button id="sync" data-a="account">Opening</button></div>
 <svg viewBox="0 0 290 130" role="img" aria-label="Haul truck"><path d="M18 20h168l22 18v12h-30l-22 34H58z" fill="#17181a"/><path d="M34 28h146l16 13h-24l-22 34H66z" fill="#3a3c3f"/><path d="M186 46h52l10 34v14h-74z" fill="#fff"/><path d="M196 52h34l6 20h-40z" fill="#4d5b66"/><path d="M196 52h14l-10 20h-4z" fill="#73838f"/><path d="M50 82h206v14H50z" fill="#17181a"/><path d="M246 80h22v20h-22z" fill="#17181a"/><path d="M254 84h12v6h-12z" fill="#fff"/><g fill="#17181a"><circle cx="86" cy="100" r="29"/><circle cx="222" cy="102" r="27"/></g><g fill="#8b8d8f"><circle cx="86" cy="100" r="13"/><circle cx="222" cy="102" r="12"/></g><g fill="#17181a"><circle cx="86" cy="100" r="5"/><circle cx="222" cy="102" r="5"/></g><path d="M0 129h290" stroke="#17181a" stroke-width="3"/></svg></div></header>
-<nav aria-label="Sections"><div class="w" id="nav"></div></nav>
+<nav aria-label="Sections"><div class="w" id="nav"></div></nav><nav id="bnav" aria-label="Main sections"></nav><div id="more" hidden><div class="mback" data-a="moreclose"></div><div class="msheet" role="dialog" aria-modal="true" aria-label="All sections"><div class="row sp"><h2>All sections</h2><button class="b2" data-a="moreclose" aria-label="Close">&times;</button></div><div id="mgrid"></div></div></div>
 <main class="w"><div id="note" hidden></div><div id="ro" class="stop" hidden></div><section id="t-gate" hidden></section>
 <style>
 .two{display:grid;gap:28px}@media(min-width:860px){.two{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
