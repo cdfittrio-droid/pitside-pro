@@ -55,7 +55,7 @@ async function save_({filename,data,type="text/csv"}){const f=new File([data],fi
 
 // ---------- shell ----------
 const vis=()=>{const o=store.team()?store.org():null;let L=TM.tabsFor(TABS.filter(t=>t!=="platform"),o,store.me()?.platform);L=BZ.tabsFor(S.me?.role,L.filter(t=>t!=="platform")).concat(L.includes("platform")?["platform"]:[]);return L};
-const gated=()=>TM.SUB&&store.cloud&&!store.team()&&!store.me()?.platform;
+const gated=()=>TM.SUB&&(!store.cloud||!store.team()&&!store.me()?.platform);
 function syncMe(){if(store.team()){const o=store.org(),a=store.account();S.me={name:o.name_me||a?.email||"",role:TM.roleOf(o),server:true}}else if(S.me?.server)S.me=BZ.loadMe()}
 async function loadTeam(){S.T=null;try{const o=store.org(),[m,i]=await Promise.all([store.from("pitside_members").select("*").eq("org_id",o.id).order("name"),store.from("pitside_invites").select("*").eq("org_id",o.id)]);if(m.error||i.error)throw m.error||i.error;S.T={members:m.data,invites:i.data,self:(store.account()?.email||"").toLowerCase()}}catch(e){S.T={err:/fetch|network/i.test(e.message||"")?"The team list needs signal.":e.message||"Could not load the team."}}if(S.edit?.kind==="team")redlg()}
 async function loadPlat(){try{S.P={list:await store.rpc("pitside_orgs_all")}}catch(e){S.P={err:e.message}}if(S.tab==="platform")draw()}

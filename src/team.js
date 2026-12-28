@@ -9,7 +9,7 @@ export function tabsFor(tabs,org,platform){let L=tabs;if(org){if(org.role==="cli
 export const roleOf=org=>ROLE_NAMES[org?.role]||"Owner";
 
 // ---------- sign-in gate for the subscription edition ----------
-export function gateHTML(c){const{esc,store}=c,a=store.account(),M=store.me();
+export function gateHTML(c){const{esc,store}=c,a=store.account(),M=store.me();if(!store.cloud)return`<div class="gate"><h2>Pitside is being set up</h2><p>Sign-in opens soon. Contact Pitside Field Services for access.</p></div>`;
   if(!a||a.expired)return`<div class="gate"><h2>Sign in to Pitside</h2><p>Use the email your company added you with. The first time, tap "Create login", confirm the email we send, then sign in.</p><div class="stk"><label>Email<input id="f-email" type="email" autocomplete="username"></label><label>Password<input id="f-pass" type="password" minlength="8" autocomplete="current-password"></label><div class="row"><button type="button" data-a="signin">Sign in</button><button type="button" class="b2" data-a="signup">Create login</button><button type="button" class="bx" data-a="forgot">Forgot password</button></div><p id="ee" class="stop" hidden></p></div></div>`;
   if(!M)return`<div class="gate"><h2>Checking your account</h2><p>Pitside needs signal once to check your company and role.</p></div>`;
   return`<div class="gate"><h2>Not linked to a company yet</h2><p>You are signed in as <b>${esc(a.email)}</b>, but no company has added this email. Ask your company's Pitside owner to add you, then tap Check again.</p><div class="row"><button data-a="mecheck">Check again</button><button class="b2" data-a="signout">Sign out</button></div></div>`}
