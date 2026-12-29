@@ -14,8 +14,8 @@ export const writable=()=>!(user&&ORG&&ORG.writable===false);
 async function reopen(){const n=uid8();if(db?.name==="pitside-"+n)return;const prev=db;db=await openDb(n);
   if(prev&&user&&prev.name==="pitside-"+user.id){const old=await req(prev.transaction("docs").objectStore("docs").getAll());if(old.length){const t=db.transaction("docs","readwrite");old.forEach(d=>t.objectStore("docs").put({...d,dirty:1}));await done(t);const c=prev.transaction("docs","readwrite");c.objectStore("docs").clear();await done(c)}}
   prev?.close();await count()}
-let lastMe=0;async function loadMe(){if(!session||!navigator.onLine)return;lastMe=Date.now();try{await sb.rpc("pitside_claim");const{data,error}=await sb.rpc("pitside_me");if(error)throw error;const before=JSON.stringify([ORG?.id,ORG?.role,ORG?.writable,ORG?.modules]);ME=data;ls.set("pitside-srv",ME);pickOrg();
-  if(JSON.stringify([ORG?.id,ORG?.role,ORG?.writable,ORG?.modules])!==before){await reopen();tell([...ALL,"me"])}tellS()}catch(e){console.warn("me",e)}}
+let lastMe=0,meOnce=false;async function loadMe(){if(!session||!navigator.onLine)return;lastMe=Date.now();try{await sb.rpc("pitside_claim");const{data,error}=await sb.rpc("pitside_me");if(error)throw error;const before=JSON.stringify([ORG?.id,ORG?.role,ORG?.writable,ORG?.modules]);ME=data;ls.set("pitside-srv",ME);pickOrg();
+  if(JSON.stringify([ORG?.id,ORG?.role,ORG?.writable,ORG?.modules])!==before){await reopen();tell([...ALL,"me"])}else if(!meOnce)tell(["me"]);meOnce=true;tellS()}catch(e){console.warn("me",e)}}
 export async function setOrg(id){ls.set("pitside-org",id);pickOrg();await reopen();tell([...ALL,"me"]);sync()}
 export const rpc=async(f,a)=>{if(!sb||!session)throw new Error("Sign in first, with signal.");const{data,error}=await sb.rpc(f,a);if(error)throw new Error(error.message);return data};
 export const from=t=>sb.from(t);
