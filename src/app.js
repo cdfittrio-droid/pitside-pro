@@ -380,7 +380,7 @@ const ACT={
   async ddel(b){if(!armed(b))return;await FL.remove(b.dataset.id);S.files=await FL.list();S.dres=null;drawManuals()},
   jprint(){printDoc(JX.printHTML({...S.edit.data},esc,money,coInfo().company||"",BZ.noMoney(S.me)))},
   team(){open("team",{});loadTeam()},
-  async mecheck(){await store.refreshMe();syncMe();draw();if(!store.team())note("Still not linked. Check that your company added "+(store.account()?.email||"this email")+".",true)},
+  async mecheck(){await store.refreshMe();syncMe();draw();if(store.me()?.platform&&!store.team())note("You are signed in as the platform admin. Use the Platform tab to add customer companies.");else if(!store.team())note("Still not linked. Check that your company added "+(store.account()?.email||"this email")+".",true)},
   async tmset(b){const i=+b.dataset.i,m=S.T.members[i];b.disabled=true;try{await store.rpc("pitside_member_set",{o:store.org().id,u:m.user_id,r:$("tr-"+i).value,on_:$("ta-"+i).checked});note("Saved.");loadTeam()}catch(e){b.disabled=false;note(e.message,true)}},
   async tmadd(b){const em=$("tm-em").value.trim(),nm=$("tm-nm").value.trim(),r=$("tm-r").value;if(!em)return note("Enter the person's email.",true);b.disabled=true;try{const x=await store.rpc("pitside_invite",{o:store.org().id,em,nm,r});note(x==="added"?nm+" added. They see Pitside next time they open it.":"Invitation saved. Tell "+(nm||em)+" to open Pitside and tap Create login with "+em+".",true);loadTeam()}catch(e){b.disabled=false;note(e.message,true)}},
   async tmcancel(b){try{await store.rpc("pitside_invite_cancel",{o:store.org().id,em:b.dataset.e});loadTeam()}catch(e){note(e.message,true)}},
