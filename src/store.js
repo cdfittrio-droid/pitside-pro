@@ -65,7 +65,7 @@ export function status(){
   if(!user)return{kind:on?"ok":"off",text:on?(offline?"Ready for offline use":"Not ready for offline yet"):"Offline, saved on this phone"};
   if(!on)return{kind:"off",text:"Offline"+(dirty?", "+n:", all saved")};
   if(!session)return{kind:"bad",text:"Sign in again to sync"};
-  if(!ORG)return{kind:"bad",text:"Not linked to a company yet"};if(ORG.writable===false)return{kind:"bad",text:"Read only, subscription not active"};
+  if(!ORG)return ME?.platform?{kind:"ok",text:"Platform admin"}:{kind:"bad",text:"Not linked to a company yet"};if(ORG.writable===false)return{kind:"bad",text:"Read only, subscription not active"};
   if(busy)return{kind:"ok",text:"Syncing"};if(failed)return{kind:"bad",text:"Could not sync, "+(dirty?n:"will retry")};
   return{kind:"ok",text:"Synced"}}
 export const offlineReady=()=>offline;
