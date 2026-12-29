@@ -9,7 +9,7 @@ const uid8=()=>user?(ORG?user.id+"_"+ORG.id:user.id):"local";
 const ALL=["machines","jobs","manuals","manualparts","safety","plan","field","orders","admin","customers","quotes","stock","tools"];
 function pickOrg(){const L=ME?.orgs||[],w=ls.get("pitside-org");ORG=L.find(o=>o.id===w)||L[0]||null}
 // The server says who this person is: their companies, role in each, and whether the subscription allows changes.
-export const me=()=>ME,org=()=>ORG,team=()=>!!(user&&ORG),rejected=()=>rej;
+export const me=()=>ME,org=()=>ORG,team=()=>!!(user&&ORG),rejected=()=>rej,userId=()=>user?.id||"";
 export const writable=()=>!(user&&ORG&&ORG.writable===false);
 async function reopen(){const n=uid8();if(db?.name==="pitside-"+n)return;const prev=db;db=await openDb(n);
   if(prev&&user&&prev.name==="pitside-"+user.id){const old=await req(prev.transaction("docs").objectStore("docs").getAll());if(old.length){const t=db.transaction("docs","readwrite");old.forEach(d=>t.objectStore("docs").put({...d,dirty:1}));await done(t);const c=prev.transaction("docs","readwrite");c.objectStore("docs").clear();await done(c)}}
